@@ -36,16 +36,34 @@ void char_frequency() {
     (void)count;
 }
 
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}
+
 extern "C" int bright_compass();
-extern "C" void frost_summit();
-extern "C" void gentle_cove();
+extern "C" void cobalt_bridge();
+extern "C" void silver_vale();
+extern "C" void silver_thorn();
+extern "C" void sable_bridge();
 
 int main() {
     is_palindrome();
     count_vowels();
     binomial_small();
     char_frequency();
-    frost_summit();
-    gentle_cove();
+    cube_value();
+    is_even();
+    cobalt_bridge();
+    silver_vale();
+    silver_thorn();
+    sable_bridge();
     return bright_compass();
 }
