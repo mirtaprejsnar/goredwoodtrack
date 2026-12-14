@@ -10,16 +10,6 @@ void is_palindrome() {
     (void)palindrome;
 }
 
-void count_vowels() {
-    std::string text = "prism bridge";
-    int vowels = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        char ch = text[i];
-        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
-    }
-    (void)vowels;
-}
-
 void binomial_small() {
     int n = 6, k = 2;
     int result = 1;
@@ -49,21 +39,20 @@ void is_even() {
 }
 
 extern "C" int bright_compass();
-extern "C" void cobalt_bridge();
-extern "C" void silver_vale();
-extern "C" void silver_thorn();
-extern "C" void sable_bridge();
+extern "C" void hidden_cove();
+extern "C" void sable_ripple();
+extern "C" void hidden_spruce();
+extern "C" void silver_quartz();
 
 int main() {
     is_palindrome();
-    count_vowels();
     binomial_small();
     char_frequency();
     cube_value();
     is_even();
-    cobalt_bridge();
-    silver_vale();
-    silver_thorn();
-    sable_bridge();
+    hidden_cove();
+    sable_ripple();
+    hidden_spruce();
+    silver_quartz();
     return bright_compass();
 }
