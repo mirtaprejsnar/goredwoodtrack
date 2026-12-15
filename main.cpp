@@ -38,6 +38,22 @@ void is_even() {
     (void)even;
 }
 
+void count_vowels() {
+    std::string text = "prism bridge";
+    int vowels = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char ch = text[i];
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
+    }
+    (void)vowels;
+}
+
+void mod_cycle() {
+    int acc = 0;
+    for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
+    (void)acc;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -50,9 +66,12 @@ int main() {
     char_frequency();
     cube_value();
     is_even();
+    count_vowels();
+    mod_cycle();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
 }
