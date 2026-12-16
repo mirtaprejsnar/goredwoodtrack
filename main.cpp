@@ -32,12 +32,6 @@ void cube_value() {
     (void)cube;
 }
 
-void is_even() {
-    int n = 256;
-    bool even = (n % 2 == 0);
-    (void)even;
-}
-
 void mod_cycle() {
     int acc = 0;
     for (int i = 0; i < 20; ++i) acc = (acc + i * 3) % 7;
@@ -52,16 +46,6 @@ void pick_max() {
     (void)m;
 }
 
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -73,14 +57,13 @@ int main() {
     binomial_small();
     char_frequency();
     cube_value();
-    is_even();
     mod_cycle();
     pick_max();
-    vector_reverse();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
     return bright_compass();
     return bright_compass();
