@@ -52,6 +52,26 @@ void pick_max() {
     (void)m;
 }
 
+void count_vowels() {
+    std::string text = "prism bridge";
+    int vowels = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        char ch = text[i];
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
+    }
+    (void)vowels;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -66,10 +86,13 @@ int main() {
     is_even();
     mod_cycle();
     pick_max();
+    count_vowels();
+    vector_reverse();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
     return bright_compass();
     return bright_compass();
