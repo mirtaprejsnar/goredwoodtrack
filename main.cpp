@@ -46,30 +46,10 @@ void pick_max() {
     (void)m;
 }
 
-void count_vowels() {
-    std::string text = "prism bridge";
-    int vowels = 0;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        char ch = text[i];
-        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') vowels += 1;
-    }
-    (void)vowels;
-}
-
 void is_even() {
     int n = 256;
     bool even = (n % 2 == 0);
     (void)even;
-}
-
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
 }
 
 void power_of_two() {
@@ -108,9 +88,7 @@ int main() {
     cube_value();
     mod_cycle();
     pick_max();
-    count_vowels();
     is_even();
-    vector_reverse();
     power_of_two();
     reverse_digits();
     merge_text();
@@ -118,6 +96,7 @@ int main() {
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
     return bright_compass();
     return bright_compass();
