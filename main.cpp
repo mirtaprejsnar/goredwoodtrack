@@ -75,6 +75,44 @@ void merge_text() {
     (void)joined;
 }
 
+void convert_dense_to_csr() {
+    std::vector<std::vector<int>> dense = {{0, 4, 0, 1}, {3, 0, 0, 0}, {0, 0, 7, 2}, {0, 5, 0, 0}};
+    std::vector<int> row_ptr = {0};
+    std::vector<int> cols;
+    std::vector<int> vals;
+    for (const auto& row : dense) {
+        for (std::size_t c = 0; c < row.size(); ++c) {
+            if (row[c] == 0) continue;
+            cols.push_back(static_cast<int>(c));
+            vals.push_back(row[c]);
+        }
+        row_ptr.push_back(static_cast<int>(vals.size()));
+    }
+    int result = static_cast<int>(vals.size()) * 1000;
+    for (int p : row_ptr) result += p * 10;
+    for (int c : cols) result += c;
+    (void)result;
+}
+
+void dutch_flag_three_way() {
+    int colors[10] = {2, 0, 1, 2, 1, 0, 0, 2, 1, 0};
+    int low = 0, mid = 0, high = 9;
+    while (mid <= high) {
+        if (colors[mid] == 0) {
+            int t = colors[low]; colors[low] = colors[mid]; colors[mid] = t;
+            ++low; ++mid;
+        } else if (colors[mid] == 1) {
+            ++mid;
+        } else {
+            int t = colors[high]; colors[high] = colors[mid]; colors[mid] = t;
+            --high;
+        }
+    }
+    int zeros = low, twos = 9 - high;
+    (void)zeros;
+    (void)twos;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -92,10 +130,13 @@ int main() {
     power_of_two();
     reverse_digits();
     merge_text();
+    convert_dense_to_csr();
+    dutch_flag_three_way();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
     return bright_compass();
     return bright_compass();
