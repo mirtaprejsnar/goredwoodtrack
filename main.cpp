@@ -113,6 +113,40 @@ void dutch_flag_three_way() {
     (void)twos;
 }
 
+void detect_life_still_life() {
+    std::vector<std::string> block = {"....", ".##.", ".##.", "...."};
+    int stable_cells = 0;
+    for (int r = 0; r < 4; ++r)
+        for (int c = 0; c < 4; ++c) {
+            int neighbours = 0;
+            for (int dr = -1; dr <= 1; ++dr)
+                for (int dc = -1; dc <= 1; ++dc) {
+                    int rr = r + dr, cc = c + dc;
+                    if ((dr || dc) && rr >= 0 && rr < 4 && cc >= 0 && cc < 4 && block[rr][cc] == '#') neighbours++;
+                }
+            char upcoming = (neighbours == 3 || (block[r][c] == '#' && neighbours == 2)) ? '#' : '.';
+            if (upcoming == block[r][c]) stable_cells++;
+        }
+    int result = stable_cells;
+    (void)result;
+}
+
+void reverse_words_in_sentence() {
+    std::string sentence = "the sky is blue";
+    std::vector<std::string> words;
+    std::string cur;
+    for (char c : sentence + " ") {
+        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
+        else cur.push_back(c);
+    }
+    std::string reversed;
+    for (std::size_t i = words.size(); i > 0; --i) {
+        reversed += words[i - 1];
+        if (i > 1) reversed.push_back(' ');
+    }
+    (void)reversed;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -132,10 +166,13 @@ int main() {
     merge_text();
     convert_dense_to_csr();
     dutch_flag_three_way();
+    detect_life_still_life();
+    reverse_words_in_sentence();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
     silver_quartz();
+    return bright_compass();
     return bright_compass();
     return bright_compass();
     return bright_compass();
