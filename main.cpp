@@ -143,6 +143,38 @@ void rotate_matrix_counterclockwise() {
     (void)result;
 }
 
+void reverse_words_in_sentence() {
+    std::string sentence = "the sky is blue";
+    std::vector<std::string> words;
+    std::string cur;
+    for (char c : sentence + " ") {
+        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
+        else cur.push_back(c);
+    }
+    std::string reversed;
+    for (std::size_t i = words.size(); i > 0; --i) {
+        reversed += words[i - 1];
+        if (i > 1) reversed.push_back(' ');
+    }
+    (void)reversed;
+}
+
+void count_narcissistic_in_range() {
+    int found = 0;
+    for (int n = 1; n <= 9999; ++n) {
+        int len = 0;
+        for (int t = n; t > 0; t /= 10) ++len;
+        long long acc = 0;
+        for (int t = n; t > 0; t /= 10) {
+            int d = t % 10, pw = 1;
+            for (int k = 0; k < len; ++k) pw *= d;
+            acc += pw;
+        }
+        if (acc == n) ++found;
+    }
+    (void)found;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -164,6 +196,8 @@ int main() {
     dutch_flag_three_way();
     detect_life_still_life();
     rotate_matrix_counterclockwise();
+    reverse_words_in_sentence();
+    count_narcissistic_in_range();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
