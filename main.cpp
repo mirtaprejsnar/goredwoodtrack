@@ -131,6 +131,34 @@ void detect_life_still_life() {
     (void)result;
 }
 
+void reverse_words_in_sentence() {
+    std::string sentence = "the sky is blue";
+    std::vector<std::string> words;
+    std::string cur;
+    for (char c : sentence + " ") {
+        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
+        else cur.push_back(c);
+    }
+    std::string reversed;
+    for (std::size_t i = words.size(); i > 0; --i) {
+        reversed += words[i - 1];
+        if (i > 1) reversed.push_back(' ');
+    }
+    (void)reversed;
+}
+
+void rotate_matrix_counterclockwise() {
+    std::vector<std::vector<int>> src = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    std::size_t n = src.size();
+    std::vector<std::vector<int>> dst(n, std::vector<int>(n, 0));
+    for (std::size_t r = 0; r < n; ++r)
+        for (std::size_t c = 0; c < n; ++c) dst[n - 1 - c][r] = src[r][c];
+    std::string reading;
+    for (const auto& row : dst) for (int v : row) reading += static_cast<char>('0' + v);
+    int result = std::stoi(reading) % 100000;
+    (void)result;
+}
+
 extern "C" int bright_compass();
 extern "C" void hidden_cove();
 extern "C" void sable_ripple();
@@ -151,6 +179,8 @@ int main() {
     convert_dense_to_csr();
     dutch_flag_three_way();
     detect_life_still_life();
+    reverse_words_in_sentence();
+    rotate_matrix_counterclockwise();
     hidden_cove();
     sable_ripple();
     hidden_spruce();
