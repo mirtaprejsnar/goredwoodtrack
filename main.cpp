@@ -131,22 +131,6 @@ void detect_life_still_life() {
     (void)result;
 }
 
-void reverse_words_in_sentence() {
-    std::string sentence = "the sky is blue";
-    std::vector<std::string> words;
-    std::string cur;
-    for (char c : sentence + " ") {
-        if (c == ' ') { if (!cur.empty()) words.push_back(cur); cur.clear(); }
-        else cur.push_back(c);
-    }
-    std::string reversed;
-    for (std::size_t i = words.size(); i > 0; --i) {
-        reversed += words[i - 1];
-        if (i > 1) reversed.push_back(' ');
-    }
-    (void)reversed;
-}
-
 void rotate_matrix_counterclockwise() {
     std::vector<std::vector<int>> src = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
     std::size_t n = src.size();
@@ -179,7 +163,6 @@ int main() {
     convert_dense_to_csr();
     dutch_flag_three_way();
     detect_life_still_life();
-    reverse_words_in_sentence();
     rotate_matrix_counterclockwise();
     hidden_cove();
     sable_ripple();
